@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+
+from pathlib import Path
+import argparse
+
+
+def generate_tree(path: Path, prefix="", depth=None, level=0):
+    if depth is not None and level > depth:
+        return
+
+    try:
+        entries = sorted(
+            [p for p in path.iterdir()
+             if not p.name.startswith(".") and p.name != "__pycache__"],
+            key=lambda x: (not x.is_dir(), x.name.lower())
+        )
+    except PermissionError:
+        return
+
+    for index, entry in enumerate(entries):
+        connector = "└── " if index == len(entries) - 1 else "├── "
+        print(prefix + connector + entry.name)
+
+        if entry.is_dir():
+            extension = "    " if index == len(entries) - 1 else "│   "
+            generate_tree(entry, prefix + extension, depth, level + 1)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Minimal directory tree printer."
+    )
+    parser.add_argument(
+        "path",
+        nargs="?",
+        default=".",
+        help="Directory path (default: current directory)"
+    )
+    parser.add_argument(
+        "-L",
+        "--level",
+        type=int,
+        help="Max depth level"
+    )
+
+    args = parser.parse_args()
+
+    root = Path(args.path).expanduser().resolve()
+
+    if not root.exists():
+        print(f"Error: Path '{args.path}' does not exist.")
+        return
+
+    print(root.name + "/")
+    generate_tree(root, depth=args.level)
+
+
+if __name__ == "__main__":
+    main()

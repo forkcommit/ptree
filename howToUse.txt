@@ -1,0 +1,104 @@
+# PTREE — Minimal CLI Directory Tree Tool
+
+This project provides a lightweight command-line tool to print directory trees.
+
+The file `ptree` includes a shebang line:
+
+#!/usr/bin/env python3
+
+This ensures the script runs using your system's Python 3 interpreter
+when executed directly from the terminal.
+
+
+------------------------------------------------------------
+STEP 1 — Make the file executable
+------------------------------------------------------------
+
+###
+chmod +x ptree
+###
+
+
+------------------------------------------------------------
+STEP 2 — Move it to a directory inside your PATH
+------------------------------------------------------------
+
+Recommended user-level install:
+
+###
+mkdir -p ~/bin
+mv ptree ~/bin/
+###
+
+
+------------------------------------------------------------
+STEP 3 — Ensure ~/bin is in your PATH
+------------------------------------------------------------
+
+Open your shell configuration file:
+
+###
+code ~/.zshrc
+###
+
+Add this line if it does not already exist:
+
+export PATH="$HOME/bin:$PATH"
+
+Then reload your shell:
+
+###
+source ~/.zshrc
+###
+
+
+------------------------------------------------------------
+STEP 4 — Usage
+------------------------------------------------------------
+
+Print tree of current directory:
+
+###
+ptree
+###
+
+Print tree of a specific directory:
+
+###
+ptree ~/Desktop/project
+###
+
+Limit depth (recommended for large projects):
+
+###
+ptree ~/Desktop/project -L 2
+###
+
+
+
+------------------------------------------------------------
+STEP 5 — Show a reminder message every time the terminal opens
+------------------------------------------------------------
+
+Open your shell configuration file:
+
+###
+code ~/.zshrc
+###
+
+Add the following lines at the bottom:
+
+echo ""
+echo "Commands to remember:"
+echo "ptree"
+echo "ptree -L 2"
+echo ""
+
+Save the file, then reload your shell:
+
+###
+source ~/.zshrc
+###
+
+Now every new terminal session will display your custom reminder.
+
